@@ -1,0 +1,10 @@
+Sounds of the game. All are CC0 (public domain): no credit is required, it is given as thanks.
+They were trimmed, levelled and converted to mp3. Checked on 30 December 2026.
+
+drive, stick            rubberduck, "75 CC0 breaking / falling / hit sfx"   https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+iron, putt, trunk,
+cup, splash             rubberduck, "100 CC0 SFX"                           https://opengameart.org/content/100-cc0-sfx
+press, tick, good, bad  Kenney, "Interface Sounds"                          https://opengameart.org/content/interface-sounds
+applause                qubodup, "Well Done"                                https://opengameart.org/content/well-done
+swing                   Pixel-boy, "Western FPS 2D" (Woosh 3)               GDevelop asset store
+grass, leaves, sandshot Nox_Sound, "Nox Footsteps"                          GDevelop asset store

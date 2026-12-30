@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Palm Links Online</title><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+@font-face{font-family:Pixel;src:url(assets/fonts/palm-links.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1454;color:#fcfcfc;font:16px/1.4 Pixel,Arial,sans-serif;-webkit-font-smoothing:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{right:auto;bottom:auto;image-rendering:pixelated;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:linear-gradient(#0c1c74 0 14%,#0c2484 0 28%,#143494 0 42%,#1444ac 0 56%,#1c5cc4 0 70%,#2c74dc 0 84%,#4494ec 0);gap:18px;padding:20px;text-shadow:2px 2px #040c34}
+#wait b,h1{font-weight:normal;color:#fcdc24;text-shadow:2px 0 #040c34,-2px 0 #040c34,0 2px #040c34,0 -2px #040c34,4px 4px #040c34;transform:skewX(-10deg)}#wait b{font-size:min(48px,8vw)}
+progress{appearance:none;-webkit-appearance:none;width:280px;max-width:80vw;height:22px;border:2px solid;border-color:#040c34 #8cc4fc #8cc4fc #040c34;background:#040c44}progress::-webkit-progress-bar{background:#040c44}progress::-webkit-progress-value{background:linear-gradient(#fce47c 0 30%,#fcb424 0 65%,#bc7404 0)}progress::-moz-progress-bar{background:#fcb424}
+#rooms{position:fixed;inset:0;overflow:auto;background:rgba(12,36,132,.8);display:grid;place-items:center;padding:12px}
+#rooms section{position:relative;width:min(480px,100%);background:linear-gradient(#2c64dc 0 16%,#2454cc 0 33%,#1c44b4 0 50%,#14349c 0 67%,#142c84 0 84%,#0c246c 0);border:4px solid;border-color:#fcec5c #9c5c04 #9c5c04 #fcd42c;box-shadow:inset 2px 2px #8cc4fc,inset -2px -2px #040c34;padding:20px;text-shadow:1px 1px #040c34}
+h1{font-size:min(32px,6.4vw);line-height:1.1;margin:4px 52px 18px 6px}h2{font-size:16px;font-weight:normal;margin:20px 0 6px;color:#fcdc24}p{margin:10px 0}label{display:block;margin:14px 0 6px;color:#acd4fc}
+input{font:inherit;width:100%;height:46px;padding:0 12px;border:2px solid;border-radius:0;border-color:#040c34 #8cc4fc #8cc4fc #040c34;background:#040c44;color:#fcfcfc}#code{text-transform:uppercase;letter-spacing:.12em}
+button{font:inherit;min-height:48px;padding:8px 16px;border:2px solid;border-radius:0;border-color:#8cc4fc #040c34 #040c34 #8cc4fc;background:linear-gradient(#3c7cf4 0 25%,#2c64dc 0 50%,#1c44b4 0 75%,#14349c 0);color:#fcfcfc;text-shadow:2px 2px #040c34;cursor:pointer}
+button.go{width:100%;border-color:#fce47c #5c0404 #5c0404 #fce47c;background:linear-gradient(#fc8c34 0 20%,#fc642c 0 40%,#ec441c 0 60%,#c42c1c 0 80%,#940c14 0);margin-top:12px}button:active{border-color:#5c0404 #fcbc5c #fcbc5c #5c0404;background:#ac1c14}button:disabled,input:disabled{opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #fcec04;outline-offset:2px}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}#close{position:absolute;right:12px;top:12px;width:48px;padding:0}
+#problem{background:#940c14;border:2px solid #fcbc5c;padding:8px 12px}#roomcode{font-size:48px;line-height:1.1;color:#fcdc24;letter-spacing:.1em;margin:0;text-shadow:3px 3px #040c34}#address{font-family:Arial,sans-serif;overflow-wrap:anywhere;color:#acd4fc;user-select:text;-webkit-user-select:text}
+ul{list-style:none;margin:0;padding:0}li{padding:4px 0}li i{display:inline-block;width:12px;height:18px;vertical-align:-4px;margin-right:10px;border:1px solid #040c34}.dim{color:#acd4fc}
+</style></head><body>
+<canvas id="course"></canvas><canvas id="hud"></canvas>
+<div id="rooms" hidden><section role="dialog" aria-label="Online quick play">
+  <h1>Online quick play</h1><button id="close" aria-label="Close">X</button>
+  <p id="problem" role="alert" hidden></p>
+  <div id="enter">
+    <label for="name">Your name</label><input id="name" maxlength="12" autocomplete="nickname">
+    <button id="create" class="go">Create a room</button>
+    <form id="joinform"><label for="code">Or join a room with its code</label><div class="row"><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="join">Join</button></div></form>
+    <p class="dim">Up to 8 players, connected directly to each other. The devices in a room can see each other's internet address, so play with people you trust.</p>
+  </div>
+  <div id="inside" hidden>
+    <p class="dim">Room code</p><p id="roomcode"></p><p id="address"></p><button id="copy">Send the link</button>
+    <h2 id="count"></h2><ul id="people"></ul>
+    <button id="begin" class="go">Start the round</button><p id="waiting">Waiting for the round to start.</p>
+    <button id="leave" style="margin-top:10px">Leave the room</button>
+  </div>
+</section></div>
+<div id="wait"><b>PALM LINKS ONLINE</b><progress id="bar" max="1" value="0"></progress><span id="note">Loading</span></div>
+<script src="lib/three.js"></script><script src="lib/ThreeAddons.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
+<script src="game.js"></script><script src="engine.js"></script><script src="online.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+golfEngine.start($("course"), $("hud"), v => { $("bar").value = v; }).then(() => {
+  if (window.Peer) globalThis.golfLink = golfRooms(new GolfRoom({ Peer: window.Peer, name: () => "", changed() {} }), $("rooms"));      // without the library: solo play only
+  $("wait").hidden = true; golfEngine.run();
+}).catch(e => { console.error(e); $("bar").hidden = true; $("note").textContent = "The game could not start: " + e.message; });
+}
+</script></body></html>

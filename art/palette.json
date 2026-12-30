@@ -1,0 +1,27 @@
+{
+  "about": "Main colours of the game, light to dark. Vivid ramps of our own for a Sega Saturn look: 15-bit colours, so every channel is 8 x n + 4.",
+  "ramps": {
+    "green":       ["#7CDC44", "#4CC434", "#34A42C", "#248C24"],
+    "fairway":     ["#3CB42C", "#24A424", "#1C9424", "#14841C"],
+    "fairway_dark":["#149424", "#0C841C", "#04741C", "#04641C"],
+    "rough":       ["#1C7C2C", "#0C6C24", "#04541C", "#044414"],
+    "heavy_rough": ["#146424", "#0C541C", "#04441C", "#043414"],
+    "wild":        ["#24742C", "#0C5424", "#04441C", "#043414"],
+    "sand":        ["#FCECAC", "#F4D484", "#DCB464", "#B48C44"],
+    "beach":       ["#FCF4C4", "#FCE49C", "#ECCC7C", "#CCA45C"],
+    "sea":         ["#84E4F4", "#24B4E4", "#0C84D4", "#0454AC"],
+    "rock":        ["#D4BC94", "#A4845C", "#74543C", "#442C24"],
+    "foliage":     ["#BCF454", "#5CD41C", "#1C9C1C", "#045C24"],
+    "trunk":       ["#ECCC94", "#C4945C", "#8C5C34", "#4C2C1C"],
+    "sky":         ["#E4F4FC", "#84D4FC", "#2C94FC", "#0C4CDC"],
+    "skin":        ["#FCD4AC", "#F4AC7C", "#CC7C4C", "#8C4C2C"],
+    "metal":       ["#FCFCFC", "#BCC4D4", "#7484A4", "#2C344C"],
+    "ball":        ["#FCFCFC", "#ECECEC", "#BCCCDC", "#648CB4"],
+    "flag":        ["#FCFC7C", "#FCDC24", "#F4A404", "#B46404"]
+  },
+  "interface": {
+    "panel": "#0C1C6C", "panel_light": "#143C9C", "text": "#FCFCFC", "highlight": "#FCDC24",
+    "safe": "#1C64F4", "sweet_spot": "#BCDCFC", "danger": "#D41424", "over": "#FC5C3C", "power": "#84DC44", "power_high": "#FCB42C"
+  },
+  "players": ["#FCFCFC", "#FC5C3C", "#2C84EC", "#ECDC64", "#84DC44", "#C46CDC", "#FC9C2C", "#4CD4CC"]
+}
