@@ -20,6 +20,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #fcec04;outline-offse
 .row{display:flex;gap:8px}.row input{flex:1;min-width:0}#close{position:absolute;right:12px;top:12px;width:48px;padding:0}
 #problem{background:#940c14;border:2px solid #fcbc5c;padding:8px 12px}#roomcode{font-size:48px;line-height:1.1;color:#fcdc24;letter-spacing:.1em;margin:0;text-shadow:3px 3px #040c34}#address{font-family:Arial,sans-serif;overflow-wrap:anywhere;color:#acd4fc;user-select:text;-webkit-user-select:text}
 ul{list-style:none;margin:0;padding:0}li{padding:4px 0}li i{display:inline-block;width:12px;height:18px;vertical-align:-4px;margin-right:10px;border:1px solid #040c34}.dim{color:#acd4fc}
+[role=img].face{display:inline-block;width:32px;height:32px;background:url(assets/icons/reactions.png) calc(var(--n)*-32px) 0/256px 32px;image-rendering:pixelated;vertical-align:middle}
+#talkbar{position:fixed;display:flex;gap:6px}#talkbar button{min-height:44px;height:44px;padding:0 10px}#talkbar .face{width:32px;height:32px}#chat.new{background:linear-gradient(#fce47c 0 25%,#fcd42c 0 50%,#dc940c 0 75%,#bc7404 0);color:#0c1454;text-shadow:none}
+#feed{position:fixed;display:grid;gap:4px;justify-items:start;pointer-events:none;width:min(340px,60vw)}#feed div,#log div{border-left:6px solid;padding:3px 8px;overflow-wrap:anywhere}#feed div{background:#0c1c6c;text-shadow:1px 1px #040c34}#feed b,#log b{font-weight:normal;margin-right:4px}
+#talk{position:fixed;left:8px;top:8px;width:min(440px,calc(100vw - 16px));background:linear-gradient(#2454cc,#142c84);border:3px solid;border-color:#fcec5c #9c5c04 #9c5c04 #fcd42c;padding:10px;text-shadow:1px 1px #040c34}#talk.in{position:static;width:auto;border-width:2px;border-color:#040c34 #8cc4fc #8cc4fc #040c34;margin:16px 0 4px;background:none}
+#log{height:min(180px,24vh);overflow-y:auto;background:#040c44;border:2px solid;border-color:#040c34 #8cc4fc #8cc4fc #040c34;overscroll-behavior:contain}#talk.in #log{height:112px}#faces{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0}#faces button{padding:0;min-width:0;min-height:44px}#talk.fast{border-color:#fc5c3c}
+#talk.quick #log,#talk.quick form,#talk.quick .foot{display:none}#talk.quick #faces{margin:0}#talk .foot{display:flex;gap:8px;margin-top:8px}#talk .foot button{flex:1;min-height:44px}#talk.in #shut{display:none}#words{min-width:0}
+body:has(#talk:not([hidden]):not(.in)) #feed{visibility:hidden}
 </style></head><body>
 <canvas id="course"></canvas><canvas id="hud"></canvas>
 <div id="rooms" hidden><section role="dialog" aria-label="Online quick play">
@@ -38,6 +45,9 @@ ul{list-style:none;margin:0;padding:0}li{padding:4px 0}li i{display:inline-block
     <button id="leave" style="margin-top:10px">Leave the room</button>
   </div>
 </section></div>
+<div id="talkbar" hidden><button id="chat">Chat</button><button id="react" aria-label="Quick reactions"><i class="face" role="img" aria-label="" style="--n:0"></i></button></div><div id="feed" role="log" aria-label="New messages" hidden></div>
+<div id="talk" hidden><div id="log" role="log" aria-label="Chat"></div><div id="faces" role="group" aria-label="Quick reactions"></div>
+<form id="say" class="row"><input id="words" maxlength="80" autocomplete="off" aria-label="Message" placeholder="Message"><button>Send</button></form><div class="foot"><button id="quiet"></button><button id="shut">Close</button></div></div>
 <div id="wait"><b>PALM LINKS ONLINE</b><progress id="bar" max="1" value="0"></progress><span id="note">Loading</span></div>
 <script src="lib/three.js"></script><script src="lib/ThreeAddons.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>

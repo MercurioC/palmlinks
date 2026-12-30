@@ -114,7 +114,7 @@ class Model extends Thing {
     const size = new T.Box3().setFromObject(inner, true).expandByPoint(new T.Vector3()).getSize(new T.Vector3()), fit = Math.min(...[[c.width, size.x], [c.height, size.y], [c.depth, size.z]].map(([a, b]) => b < 1e-5 ? Infinity : a / b));
     this.fit = Number.isFinite(fit) ? fit : 1; inner.applyMatrix4(new T.Matrix4().makeScale(1, -1, 1));
     this.group = new T.Group(); this.group.rotation.order = "ZYX"; this.group.add(inner); this.setScale(1); threeScene.add(this.group);
-    this.clips = src.animations; this.anims = c.animations || []; this.mixer = new T.AnimationMixer(body); this.anim = -1; if (this.anims.length) this.play(0);
+    this.clips = src.animations.length || !c.clipsFrom ? src.animations : models[c.clipsFrom].animations; this.anims = c.animations || []; this.mixer = new T.AnimationMixer(body); this.anim = -1; if (this.anims.length) this.play(0);
   }
   play(i) { if (i === this.anim) return; const a = this.anims[i], clip = T.AnimationClip.findByName(this.clips, a.source); if (this.action) this.action.stop(); this.anim = i; this.action = this.mixer.clipAction(clip); this.action.reset(); this.action.setLoop(a.loop ? T.LoopRepeat : T.LoopOnce, Infinity); this.action.clampWhenFinished = true; this.action.play(); this.action.paused = true; }
   setPosition(x, y) { super.setPosition(x, y); this.group.position.x = x; this.group.position.y = y; } setZ(z) { this.z = z; this.group.position.z = z; } getZ() { return this.z; }
